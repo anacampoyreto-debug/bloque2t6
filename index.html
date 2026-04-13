@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 6 · Block 2 · Going Shopping</title>
+  <style>
+    :root{
+      --bg1:#2f0f46;--bg2:#6d28d9;--bg3:#ec4899;
+      --card:#ffffff;--ink:#2d1b3d;--muted:#746a87;
+      --line:#eadcf6;--soft:#fbf7ff;--soft2:#fff7fb;
+      --ok:#166534;--bad:#991b1b;--warn:#9a3412;
+      --violet:#7c3aed;--pink:#ec4899;--gold:#f59e0b;--blue:#2563eb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;padding:24px;font-family:Arial,Helvetica,sans-serif;color:var(--ink);
+      background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+      min-height:100vh;
+    }
+    .wrap{max-width:1150px;margin:0 auto}
+    .hero{
+      background:rgba(255,255,255,.12);
+      color:#fff;border:1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(8px);
+      border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.18);margin-bottom:18px;
+    }
+    .hero h1{margin:0 0 8px;font-size:clamp(28px,4vw,42px)}
+    .hero p{margin:6px 0;line-height:1.55}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+    .stat{
+      background:#fff;color:var(--ink);border-radius:18px;padding:14px;text-align:center;
+      box-shadow:0 8px 20px rgba(0,0,0,.12)
+    }
+    .stat .n{font-size:28px;font-weight:800;color:var(--violet)}
+    .progress{height:14px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin-top:14px}
+    .progress > div{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#fde047);transition:width .35s ease}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+    .card{
+      background:var(--card);border-radius:22px;padding:20px;
+      box-shadow:0 10px 28px rgba(0,0,0,.12);margin-bottom:18px
+    }
+    h2{margin:0 0 10px;color:var(--violet);font-size:26px}
+    h3{margin:0 0 10px;color:#4c1d95;font-size:20px}
+    p{line-height:1.6}
+    .sentence{
+      background:var(--soft);border:1px solid var(--line);border-radius:18px;
+      padding:14px;margin:12px 0
+    }
+    .eng{font-weight:800;font-size:20px;margin-bottom:8px}
+    .pron{color:var(--muted);font-style:italic;margin-bottom:8px}
+    .es{font-size:14px;color:#4b5563}
+    .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    button{
+      border:none;cursor:pointer;padding:10px 14px;border-radius:12px;
+      font-weight:700;transition:transform .08s ease, opacity .2s ease
+    }
+    button:hover{opacity:.96}
+    button:active{transform:scale(.98)}
+    .speak{background:linear-gradient(90deg,#7c3aed,#ec4899);color:white}
+    .check{background:#ede9fe;color:#5b21b6}
+    .ghost{background:#eff6ff;color:#1d4ed8}
+    .good{background:#ecfdf5;color:var(--ok)}
+    .bad{background:#fef2f2;color:var(--bad)}
+    .option{
+      display:block;width:100%;text-align:left;margin:8px 0;
+      background:#faf5ff;color:#4c1d95;border:1px solid #e9d5ff
+    }
+    .option.correct-choice{background:#dcfce7!important;border-color:#86efac!important;color:#166534!important}
+    .option.wrong-choice{background:#fee2e2!important;border-color:#fca5a5!important;color:#991b1b!important}
+    .input, select{
+      width:100%;padding:12px 13px;border-radius:12px;border:1px solid #d8cdef;
+      margin-top:8px;font-size:15px;background:#fff
+    }
+    .feedback{margin-top:10px;font-weight:700}
+    .ok{color:var(--ok)} .ko{color:var(--bad)} .warn{color:var(--warn)}
+    .tag{
+      display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;
+      margin:4px 6px 0 0;background:#f3e8ff;color:#6d28d9
+    }
+    .wordbank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .chip{
+      padding:8px 10px;border-radius:999px;background:#eff6ff;color:#1d4ed8;
+      font-weight:700;border:1px solid #bfdbfe
+    }
+    .scorebox{background:linear-gradient(135deg,#fff7ed,#fff);border:1px solid #fed7aa}
+    .level{font-size:18px;font-weight:800;color:#b45309}
+    .pill{
+      display:inline-block;padding:8px 12px;border-radius:999px;background:#fdf2f8;
+      color:#be185d;font-weight:700;margin-top:6px
+    }
+    .list{padding-left:18px;line-height:1.7}
+    .footerNote{color:white;text-align:center;margin-top:6px;opacity:.92;font-size:14px}
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      body{padding:14px}
+      .eng{font-size:18px}
+      h2{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <h1>🛍️ Block 2 · Going Shopping PRO</h1>
+    <p><strong>Mission:</strong> pasar de palabras sueltas a hablar de compras con seguridad.</p>
+    <p>Vas a entrenar ropa, tiendas, ayuda, tallas, pago y devoluciones.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n" id="points">0</div><div>Points</div></div>
+      <div class="stat"><div class="n" id="corrects">0</div><div>Correct</div></div>
+      <div class="stat"><div class="n" id="streak">0</div><div>Streak</div></div>
+      <div class="stat"><div class="n" id="level">Starter</div><div>Level</div></div>
+    </div>
+
+    <div class="progress"><div id="bar"></div></div>
+  </section>
+
+  <div class="grid">
+    <main>
+
+      <section class="card">
+        <h2>1) Listen and repeat</h2>
+        <p>Escucha, mira la pronunciación y repite.</p>
+
+        <div class="sentence">
+          <div class="eng">I’m looking for a T-shirt.</div>
+          <div class="pron">aim LU-king for a ti-shert</div>
+          <div class="es">Estoy buscando una camiseta.</div>
+          <div class="btnrow">
+            <button class="speak" onclick="speakLine(`I'm looking for a T-shirt.`)">🔊 SPEAK</button>
+            <button class="ghost" onclick="awardPractice(2,this)">+2 practice</button>
+          </div>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Do you have this in blue?</div>
+          <div class="pron">du yu jav dis in blu</div>
+          <div class="es">¿Tienes esto en azul?</div>
+          <div class="btnrow">
+            <button class="speak" onclick="speakLine(`Do you have this in blue?`)">🔊 SPEAK</button>
+            <button class="ghost" onclick="awardPractice(2,this)">+2 practice</button>
+          </div>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Can I try it on?</div>
+          <div class="pron">can ai trai it on</div>
+          <div class="es">¿Puedo probármelo?</div>
+          <div class="btnrow">
+            <button class="speak" onclick="speakLine(`Can I try it on?`)">🔊 SPEAK</button>
+            <button class="ghost" onclick="awardPractice(2,this)">+2 practice</button>
+          </div>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">What size do you need?</div>
+          <div class="pron">uot saiz du yu niid</div>
+          <div class="es">¿Qué talla necesitas?</div>
+          <div class="btnrow">
+            <button class="speak" onclick="speakLine(`What size do you need?`)">🔊 SPEAK</button>
+            <button class="ghost" onclick="awardPractice(2,this)">+2 practice</button>
+          </div>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">I’d like a refund, please.</div>
+          <div class="pron">aid laik a ri-fand pliiz</div>
+          <div class="es">Quisiera una devolución, por favor.</div>
+          <div class="btnrow">
+            <button class="speak" onclick="speakLine(`I'd like a refund, please.`)">🔊 SPEAK</button>
+            <button class="ghost" onclick="awardPractice(2,this)">+2 practice</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) Choose the meaning</h2>
+
+        <div class="sentence">
+          <div class="eng">Receipt</div>
+          <div class="pron">ri-siit</div>
+          <div class="btnrow">
+            <button class="option" onclick="checkMCQ(this,false,'fb1')">A changing room</button>
+            <button class="option" onclick="checkMCQ(this,true,'fb1')">The paper that proves you bought something</button>
+            <button class="option" onclick="checkMCQ(this,false,'fb1')">A shopping bag</button>
+          </div>
+          <div id="fb1" class="feedback"></div>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Fitting room</div>
+          <div class="pron">FI-ting ruum</div>
+          <div class="btnrow">
+            <button class="option" onclick="checkMCQ(this,true,'fb2')">A place where you try clothes on</button>
+            <button class="option" onclick="checkMCQ(this,false,'fb2')">A place where you pay</button>
+            <button class="option" onclick="checkMCQ(this,false,'fb2')">A place where food is sold</button>
+          </div>
+          <div id="fb2" class="feedback"></div>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Refund</div>
+          <div class="pron">ri-fand</div>
+          <div class="btnrow">
+            <button class="option" onclick="checkMCQ(this,false,'fb3')">A discount</button>
+            <button class="option" onclick="checkMCQ(this,true,'fb3')">Money returned to you</button>
+            <button class="option" onclick="checkMCQ(this,false,'fb3')">A special offer</button>
+          </div>
+          <div id="fb3" class="feedback"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3) Complete the sentence</h2>
+
+        <div class="sentence">
+          <div class="eng">I want to buy a ______.</div>
+          <div class="pron">ai uont tu bai a _____</div>
+          <button class="speak" onclick="speakLine(`I want to buy a jacket.`)">🔊 SPEAK</button>
+          <input class="input" id="gap1" placeholder="write one word">
+          <button class="check" onclick="checkGap('gap1',['jacket'],'gapfb1',12)">Check</button>
+          <div id="gapfb1" class="feedback"></div>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Can I try it ______?</div>
+          <div class="pron">can ai trai it _____</div>
+          <button class="speak" onclick="speakLine(`Can I try it on?`)">🔊 SPEAK</button>
+          <input class="input" id="gap2" placeholder="write one word">
+          <button class="check" onclick="checkGap('gap2',['on'],'gapfb2',12)">Check</button>
+          <div id="gapfb2" class="feedback"></div>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">I’ll pay by ______.</div>
+          <div class="pron">ail pei bai _____</div>
+          <button class="speak" onclick="speakLine(`I'll pay by card.`)">🔊 SPEAK</button>
+          <input class="input" id="gap3" placeholder="write one word">
+          <button class="check" onclick="checkGap('gap3',['card','cash'],'gapfb3',12)">Check</button>
+          <div id="gapfb3" class="feedback"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4) Build the sentence</h2>
+
+        <div class="wordbank">
+          <span class="chip">looking for</span>
+          <span class="chip">I’m</span>
+          <span class="chip">a blue shirt</span>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Write the sentence:</div>
+          <div class="pron">aim LU-king for a blu shert</div>
+          <button class="speak" onclick="speakLine(`I'm looking for a blue shirt.`)">🔊 SPEAK</button>
+          <input class="input" id="build1" placeholder="Write the full sentence">
+          <button class="check" onclick="checkSentence('build1',[`i'm looking for a blue shirt`,`im looking for a blue shirt`],'buildfb1',18)">Check</button>
+          <div id="buildfb1" class="feedback"></div>
+        </div>
+
+        <div class="wordbank">
+          <span class="chip">this</span>
+          <span class="chip">Do you have</span>
+          <span class="chip">in a larger size</span>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Write the sentence:</div>
+          <div class="pron">du yu jav dis in a LAR-yer saiz</div>
+          <button class="speak" onclick="speakLine(`Do you have this in a larger size?`)">🔊 SPEAK</button>
+          <input class="input" id="build2" placeholder="Write the full sentence">
+          <button class="check" onclick="checkSentence('build2',[`do you have this in a larger size`],'buildfb2',18)">Check</button>
+          <div id="buildfb2" class="feedback"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5) Mini dialogue</h2>
+        <p>Entrena conversación real de tienda.</p>
+
+        <div class="sentence">
+          <div class="eng">Shop assistant: Can I help you?</div>
+          <div class="pron">can ai jelp yu</div>
+          <button class="speak" onclick="speakLine(`Can I help you?`)">🔊 SPEAK</button>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Customer: Yes, I’m looking for a T-shirt.</div>
+          <div class="pron">yes aim LU-king for a ti-shert</div>
+          <button class="speak" onclick="speakLine(`Yes, I'm looking for a T-shirt.`)">🔊 SPEAK</button>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Shop assistant: What size do you need?</div>
+          <div class="pron">uot saiz du yu niid</div>
+          <button class="speak" onclick="speakLine(`What size do you need?`)">🔊 SPEAK</button>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Customer: Medium, please.</div>
+          <div class="pron">MII-dium pliiz</div>
+          <button class="speak" onclick="speakLine(`Medium, please.`)">🔊 SPEAK</button>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Shop assistant: Do you want to try it on?</div>
+          <div class="pron">du yu uont tu trai it on</div>
+          <button class="speak" onclick="speakLine(`Do you want to try it on?`)">🔊 SPEAK</button>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">Customer: Yes, please. Where is the fitting room?</div>
+          <div class="pron">yes pliiz uer iz de FI-ting ruum</div>
+          <button class="speak" onclick="speakLine(`Yes, please. Where is the fitting room?`)">🔊 SPEAK</button>
+        </div>
+
+        <div class="btnrow">
+          <button class="good" onclick="awardBigTask(20,this)">✅ I practised the full dialogue (+20)</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>6) Quick test</h2>
+
+        <div class="sentence">
+          <div class="eng">What do you say if the clothes are too small?</div>
+          <div class="btnrow">
+            <button class="option" onclick="checkMCQ(this,true,'qtfb1')">It doesn’t fit.</button>
+            <button class="option" onclick="checkMCQ(this,false,'qtfb1')">It’s on sale.</button>
+            <button class="option" onclick="checkMCQ(this,false,'qtfb1')">I’m just browsing.</button>
+          </div>
+          <div id="qtfb1" class="feedback"></div>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">What do you say if you want your money back?</div>
+          <div class="btnrow">
+            <button class="option" onclick="checkMCQ(this,false,'qtfb2')">Could I try it on?</button>
+            <button class="option" onclick="checkMCQ(this,true,'qtfb2')">I’d like a refund.</button>
+            <button class="option" onclick="checkMCQ(this,false,'qtfb2')">Do you have it in blue?</button>
+          </div>
+          <div id="qtfb2" class="feedback"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>7) Final challenge · 0 to 10</h2>
+        <p>Escribe tus frases y luego pulsa SPEAK para escucharlas.</p>
+
+        <div class="sentence">
+          <div class="eng">1. Say what you want to buy.</div>
+          <div class="pron">ai uont tu bai...</div>
+          <input class="input" id="free1" placeholder="Example: I want to buy a black jacket.">
+          <button class="speak" onclick="speakFree('free1')">🔊 SPEAK MY SENTENCE</button>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">2. Ask for another size.</div>
+          <div class="pron">du yu jav dis in a SMO-ler saiz</div>
+          <input class="input" id="free2" placeholder="Example: Do you have this in a smaller size?">
+          <button class="speak" onclick="speakFree('free2')">🔊 SPEAK MY SENTENCE</button>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">3. Ask to return something.</div>
+          <div class="pron">aid laik a ri-fand pliiz</div>
+          <input class="input" id="free3" placeholder="Example: I'd like a refund, please.">
+          <button class="speak" onclick="speakFree('free3')">🔊 SPEAK MY SENTENCE</button>
+        </div>
+
+        <div class="btnrow">
+          <button class="good" onclick="awardBigTask(30,this)">🏆 I completed the final challenge (+30)</button>
+          <button class="bad" onclick="resetGame()">↺ Reset points</button>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="card scorebox">
+        <h2>🏅 Score system</h2>
+        <div class="level" id="levelText">Starter</div>
+        <ul class="list">
+          <li><strong>0-39</strong> → Starter</li>
+          <li><strong>40-79</strong> → Shopper</li>
+          <li><strong>80-129</strong> → Communicator</li>
+          <li><strong>130-179</strong> → Strong B1</li>
+          <li><strong>180+</strong> → Level 10</li>
+        </ul>
+        <div class="pill" id="nextGoal">Next goal: 40 points</div>
+      </section>
+
+      <section class="card">
+        <h2>📚 Vocabulary map</h2>
+        <span class="tag">T-shirt</span>
+        <span class="tag">jacket</span>
+        <span class="tag">shirt</span>
+        <span class="tag">size</span>
+        <span class="tag">fitting room</span>
+        <span class="tag">receipt</span>
+        <span class="tag">refund</span>
+        <span class="tag">cash</span>
+        <span class="tag">credit card</span>
+        <span class="tag">shop assistant</span>
+        <span class="tag">discount</span>
+        <span class="tag">sale</span>
+        <span class="tag">cheap</span>
+        <span class="tag">expensive</span>
+      </section>
+
+      <section class="card">
+        <h2>🗣 Useful model sentences</h2>
+
+        <div class="sentence">
+          <div class="eng">How much is this?</div>
+          <div class="pron">jau mach iz dis</div>
+          <button class="speak" onclick="speakLine(`How much is this?`)">🔊 SPEAK</button>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">I’m just browsing, thanks.</div>
+          <div class="pron">aim yast BRAU-zing zanks</div>
+          <button class="speak" onclick="speakLine(`I'm just browsing, thanks.`)">🔊 SPEAK</button>
+        </div>
+
+        <div class="sentence">
+          <div class="eng">I’ll take it.</div>
+          <div class="pron">ail teik it</div>
+          <button class="speak" onclick="speakLine(`I'll take it.`)">🔊 SPEAK</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>💡 How to get a 10</h2>
+        <ul class="list">
+          <li>Escucha cada frase mínimo 2 veces.</li>
+          <li>Repite en voz alta antes de escribir.</li>
+          <li>No estudies solo palabras: usa frases completas.</li>
+          <li>Entrena preguntas, no solo respuestas.</li>
+          <li>Cuando llegues a 180 puntos, haz el diálogo sin mirar.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <div class="footerNote">Block 2 correcto: Unit 6 · Going shopping.</div>
+</div>
+
+<script>
+let points = 0;
+let corrects = 0;
+let streak = 0;
+
+function normalize(txt){
+  return txt.toLowerCase().trim().replace(/[.,!?;:]/g,'').replace(/\s+/g,' ');
+}
+
+function speakLine(text){
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB";
+  u.rate = 0.9;
+  u.pitch = 1;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+function speakFree(id){
+  const value = document.getElementById(id).value.trim();
+  if(!value){ alert("Write a sentence first."); return; }
+  speakLine(value);
+  addPoints(4,false);
+}
+
+function awardPractice(value,btn){
+  if(btn.dataset.used==="1") return;
+  btn.dataset.used="1";
+  btn.textContent="✔ practised";
+  btn.disabled=true;
+  addPoints(value,false);
+}
+
+function awardBigTask(value,btn){
+  if(btn.dataset.used==="1") return;
+  btn.dataset.used="1";
+  btn.disabled=true;
+  btn.textContent="✔ done";
+  addPoints(value,true);
+}
+
+function checkMCQ(btn,isCorrect,fbId){
+  const wrap = btn.parentElement;
+  if(wrap.dataset.done==="1") return;
+  wrap.dataset.done="1";
+  [...wrap.querySelectorAll(".option")].forEach(b=>b.disabled=true);
+  const fb = document.getElementById(fbId);
+
+  if(isCorrect){
+    btn.classList.add("correct-choice");
+    fb.innerHTML='<span class="ok">Correct.</span>';
+    addPoints(14,true);
+  }else{
+    btn.classList.add("wrong-choice");
+    fb.innerHTML='<span class="ko">Not this one.</span>';
+    addPoints(-4,false,true);
+    [...wrap.querySelectorAll(".option")].forEach(b=>{
+      if(b.getAttribute("onclick").includes("true")) b.classList.add("correct-choice");
+    });
+  }
+}
+
+function checkGap(inputId,answers,fbId,value){
+  const input = document.getElementById(inputId);
+  if(input.dataset.done==="1") return;
+  const user = normalize(input.value);
+  const ok = answers.map(a=>normalize(a)).includes(user);
+  const fb = document.getElementById(fbId);
+
+  if(ok){
+    input.dataset.done="1";
+    input.style.borderColor="#22c55e";
+    fb.innerHTML='<span class="ok">Correct.</span>';
+    addPoints(value,true);
+  }else{
+    input.style.borderColor="#ef4444";
+    fb.innerHTML='<span class="ko">Try again.</span>';
+    addPoints(-2,false,true);
+  }
+}
+
+function checkSentence(inputId,answers,fbId,value){
+  const input = document.getElementById(inputId);
+  if(input.dataset.done==="1") return;
+  const user = normalize(input.value);
+  const ok = answers.map(a=>normalize(a)).includes(user);
+  const fb = document.getElementById(fbId);
+
+  if(ok){
+    input.dataset.done="1";
+    input.style.borderColor="#22c55e";
+    fb.innerHTML='<span class="ok">Excellent sentence.</span>';
+    addPoints(value,true);
+  }else{
+    input.style.borderColor="#ef4444";
+    fb.innerHTML='<span class="warn">Check the order and try again.</span>';
+    addPoints(-3,false,true);
+  }
+}
+
+function addPoints(value,good=false,wrong=false){
+  points += value;
+  if(points < 0) points = 0;
+  if(good){ corrects += 1; streak += 1; }
+  if(wrong){ streak = 0; }
+  render();
+}
+
+function render(){
+  document.getElementById("points").textContent = points;
+  document.getElementById("corrects").textContent = corrects;
+  document.getElementById("streak").textContent = streak;
+
+  let level = "Starter";
+  let next = 40;
+
+  if(points >= 180){ level = "Level 10"; next = 250; }
+  else if(points >= 130){ level = "Strong B1"; next = 180; }
+  else if(points >= 80){ level = "Communicator"; next = 130; }
+  else if(points >= 40){ level = "Shopper"; next = 80; }
+
+  document.getElementById("level").textContent = level;
+  document.getElementById("levelText").textContent = level;
+  document.getElementById("nextGoal").textContent =
+    points >= 180 ? "Mastered. Repeat without looking." : `Next goal: ${next} points`;
+
+  const pct = Math.min((points/180)*100,100);
+  document.getElementById("bar").style.width = pct + "%";
+}
+
+function resetGame(){
+  if(!confirm("Reset all points?")) return;
+  points = 0; corrects = 0; streak = 0;
+  location.reload();
+}
+
+render();
+</script>
+</body>
+</html>
